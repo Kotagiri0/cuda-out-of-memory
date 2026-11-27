@@ -1,0 +1,31 @@
+# Credentials and local configuration
+.env
+.env.*
+.secrets/
+*.token
+*.pem
+*.key
+.netrc
+
+# Contest downloads and local runs
+/data/
+/artifacts/
+
+# Python and native build outputs
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/build/
+/dist/
+*.o
+*.out
+*.exe
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
