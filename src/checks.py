@@ -5,6 +5,7 @@ import math
 import re
 from array import array
 from collections import deque
+from decimal import Decimal
 from itertools import zip_longest
 
 import task1
@@ -165,7 +166,8 @@ def fibonacci(lines):
     require(len(lines) == n + 1)
     require(sum(len(s) + 1 for s in lines) <= 1000000)
     require(all(re.fullmatch(r"[+-]?[0-9]{1,5000}", s) for s in lines[1:]))
-    values = [int(s) for s in lines[1:]]
+    # These validated decimal strings can exceed Python's default int(string) limit.
+    values = [int(Decimal(s)) for s in lines[1:]]
     wanted = set(values)
     a, b = 1, 2
     limit = max(values)

@@ -102,7 +102,7 @@ class Runner:
                 return None, "локальный тайм-аут"
             if result.returncode:
                 # All queries of the Fibonacci problem are signed decimal integers.
-                # A deterministic refusal to parse their sign is a domain error.
+                # Recognize decimal conversion failures on an independently validated input.
                 if task == 9 and source.suffix == ".py" and result.returncode == 1:
                     errors.seek(0)
                     tail = (
@@ -116,6 +116,12 @@ class Runner:
                         "ValueError: invalid literal for int() with base 10: '+'",
                     ):
                         return None, "не обработан знак целого числа"
+                    if tail and re.fullmatch(
+                        r"ValueError: Exceeds the limit \(\d+ digits\) for integer string "
+                        r"conversion: value has \d+ digits; use sys\.set_int_max_str_digits\(\) "
+                        r"to increase the limit", tail[0]
+                    ):
+                        return None, "не обработано допустимое длинное целое число"
                 return None, f"код завершения {result.returncode}"
             output.seek(0)
             return output.read().decode("utf-8", errors="replace"), None

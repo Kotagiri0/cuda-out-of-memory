@@ -79,7 +79,10 @@ class TaskRun:
         if error:
             return None, error
         out, error = self.runner.execute(program, data, self.number)
-        numeric_parse_error = error == "не обработан знак целого числа"
+        numeric_parse_error = error in (
+            "не обработан знак целого числа",
+            "не обработано допустимое длинное целое число",
+        )
         if error and not numeric_parse_error:
             return None, error
         reason = error if numeric_parse_error else check(out)

@@ -18,6 +18,13 @@ from contest_runner import prompt_candidates
 
 
 class ContestChecks(unittest.TestCase):
+    def test_fibonacci_full_decimal_width(self):
+        number = "1" + "0" * 4999
+        verify = checker(9, f"2\n{number}\n1\n")
+        self.assertIsNone(verify("No\nYes\n"))
+        with self.assertRaises(ValueError):
+            checker(9, f"1\n{number}0\n")
+
     def test_published_examples(self):
         statements = sorted((ROOT / "data/online").glob("*/statement.md"))
         if not statements:

@@ -40,6 +40,9 @@ def generated(task, seed, count):
             n = len(names)
             targets = [1, 1, n, n, max(1, n // 2), 1, n]
             yield table([[n], *[[s] for s in names], [len(targets)], targets])
+        # Two successive moves in a directory of distinct, equally long names.
+        names = ["krqoj", "rbilr", "yonrn", "qsatv", "rbwwu", "gtemg", "tbway", "laxaf"]
+        yield table([[len(names)], *[[name] for name in names], [2], [8, 4]])
     elif task == 4:
         for capacity, weights, values in [
             (1, [2], [5]),
@@ -99,6 +102,7 @@ def generated(task, seed, count):
             [-1, 1, 2],
         ]:
             yield table([[len(vals)], *[[x] for x in vals]])
+        yield table([[1], ["1" + "0" * 4999]])
     elif task == 10:
         for poly in [
             [(0, 0), (8, 0), (8, 8), (6, 8), (6, 2), (2, 2), (2, 8), (0, 8)],
