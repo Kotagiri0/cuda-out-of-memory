@@ -1,0 +1,16 @@
+{
+  "id": "8-3.claude-a",
+  "author": "claude-a",
+  "task_title": "Лишние рёбра",
+  "pair": "8-3",
+  "language": "cpp",
+  "bug_class": "array_bounds",
+  "buggy_snippet": "int edgeA[100002];\nint edgeB[10002];",
+  "bug": "Массив edgeB рассчитан на 1e4 рёбер, а по условию их до 1e5: запись за границу портит соседние данные.",
+  "how_to_break": "M около 1e5 при любом допустимом связном графе.",
+  "verdict": "WA",
+  "statement_brief": "Связный неориентированный граф, N, M ≤ 1e5, возможны кратные рёбра; сколько рёбер не лежит ни на одном кратчайшем пути S–T.",
+  "test": null,
+  "test_note": "Тест большой или не сохранён; см. how_to_break.",
+  "verified": false
+}

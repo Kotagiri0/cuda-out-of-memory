@@ -1,0 +1,15 @@
+{
+  "id": "9-5.claude-a",
+  "author": "claude-a",
+  "task_title": "Фибоначчи возвращается",
+  "pair": "9-5",
+  "language": "python",
+  "bug_class": "input_parsing",
+  "buggy_snippet": "for j in range(len(num)):\n    s += int(num[len(num) - j - 1]) * (10 ** j)",
+  "bug": "Ручной разбор числа по цифрам не учитывает знак: на отрицательном числе int('-') падает.",
+  "how_to_break": "Добавить отрицательное число, например -1.",
+  "verdict": "RE",
+  "statement_brief": "Для каждого из T чисел (до 5000 цифр, могут быть неположительные) ответить Yes, если число Фибоначчи.",
+  "test": "3\n-1\n1\n2\n",
+  "verified": true
+}

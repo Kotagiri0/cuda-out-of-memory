@@ -1,0 +1,15 @@
+{
+  "id": "2-1.claude-a",
+  "author": "claude-a",
+  "task_title": "Алгоритм Евклида",
+  "pair": "2-1",
+  "language": "cpp",
+  "bug_class": "wrong_formula",
+  "buggy_snippet": "a = b % a;\nb -= (b / a) * a;",
+  "bug": "Шаг алгоритма Евклида записан неверно: после a = b % a деление идёт уже на новое a, пара чисел портится.",
+  "how_to_break": "Маленькие взаимно простые числа, у которых остаток не делит меньшее, например 3 и 8.",
+  "verdict": "WA",
+  "statement_brief": "НОД двух натуральных чисел A, B до 1e9.",
+  "test": "3\n8\n",
+  "verified": true
+}

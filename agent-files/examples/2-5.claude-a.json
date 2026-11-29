@@ -1,0 +1,16 @@
+{
+  "id": "2-5.claude-a",
+  "author": "claude-a",
+  "task_title": "Алгоритм Евклида",
+  "pair": "2-5",
+  "language": "cpp",
+  "bug_class": "complexity_tl",
+  "buggy_snippet": "for (int i = 1; i <= B; ++i) {\n    if (A % i == 0 && B % i == 0) divider = i;\n}",
+  "bug": "Перебор всех делителей до B — это O(B), при B до 1e9 программа не укладывается во время.",
+  "how_to_break": "Оба числа максимальные, например 1000000000 и 1000000000.",
+  "verdict": "TL",
+  "statement_brief": "НОД двух натуральных чисел A, B до 1e9.",
+  "test": null,
+  "verified": false,
+  "test_note": "Платформа засчитала TL на 1000000000 1000000000; на быстрой машине локально цикл может уложиться в порог."
+}

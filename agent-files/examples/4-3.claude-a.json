@@ -1,0 +1,15 @@
+{
+  "id": "4-3.claude-a",
+  "author": "claude-a",
+  "task_title": "Рюкзак: наибольшая стоимость",
+  "pair": "4-3",
+  "language": "python",
+  "bug_class": "wrong_formula",
+  "buggy_snippet": "dp[0][0] = 1\nfor i in range(1, n + 1):\n    for k in range(1, k + 1):",
+  "bug": "Переменная цикла k затирает вместимость k, а dp[0][0] = 1 добавляет к ответу лишнюю единицу.",
+  "how_to_break": "Два предмета, вместимость 2, все веса и стоимости 1.",
+  "verdict": "WA",
+  "statement_brief": "Рюкзак: N ≤ 100 предметов с весом m_i ≤ 100 и стоимостью c_i ≤ 100, вместимость M ≤ 10000; максимальная стоимость.",
+  "test": "2 2\n1 1\n1 1\n",
+  "verified": true
+}

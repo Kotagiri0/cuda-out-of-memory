@@ -1,0 +1,16 @@
+{
+  "id": "9-3.claude-a",
+  "author": "claude-a",
+  "task_title": "Фибоначчи возвращается",
+  "pair": "9-3",
+  "language": "python",
+  "bug_class": "input_parsing",
+  "buggy_snippet": "x = int(input())",
+  "bug": "В Python 3.11+ int() по умолчанию не разбирает строку длиннее 4300 цифр: на числе из 5000 цифр программа падает с ValueError.",
+  "how_to_break": "Одно число длиной больше 4300 цифр, например 1 и 4999 нулей.",
+  "verdict": "RE",
+  "statement_brief": "Для каждого из T чисел (до 5000 цифр, могут быть неположительные) ответить Yes, если число Фибоначчи.",
+  "test": null,
+  "test_note": "Тест большой или не сохранён; см. how_to_break.",
+  "verified": false
+}
