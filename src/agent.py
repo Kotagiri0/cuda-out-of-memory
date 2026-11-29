@@ -15,37 +15,8 @@ from urllib.error import URLError
 
 from candidates import generated, samples
 from checks import checker
-from contest_runner import Runner, prompt_candidates
+from contest_runner import Runner, prompt_candidates, sources
 from task1 import ROOT
-
-
-def sources(data, task):
-    folder = data / str(task)
-
-    def source(name):
-        files = [
-            p
-            for p in (folder / (name + ".py"), folder / (name + ".cpp"))
-            if p.is_file()
-        ]
-        if len(files) != 1:
-            raise ValueError(f"{folder}/{name}: нужен один исходный файл")
-        return files[0]
-
-    ids = {
-        int(m[1])
-        for p in folder.iterdir()
-        if (m := re.fullmatch(rf"{task}-([1-9][0-9]*)\.(?:cpp|py)", p.name))
-    }
-    if not ids:
-        raise ValueError(f"{folder}: нет проверяемых программ")
-    if data == (ROOT / "data/online").resolve() and not set(range(1, 6)) <= ids:
-        raise ValueError(f"{folder}: отсутствует часть официального комплекта")
-    return (
-        folder.joinpath("statement.md").read_text(),
-        source(f"{task}-correct"),
-        [source(f"{task}-{i}") for i in sorted(ids)],
-    )
 
 
 def brief(output):
